@@ -67,7 +67,7 @@ def add_entry():
         abort(401)
     new_entry = models.Post(request.form["title"], request.form["text"])
     db.session.add(new_entry)
-    db.session.commit()
+    db.session.commit()  # quality probe
     flash("New entry was successfully posted")
     return redirect(url_for("index"))
 
